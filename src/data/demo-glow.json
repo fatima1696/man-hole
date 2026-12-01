@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "id": "glow-demo",
+    "title": "Explainer demo (placeholder narration)",
+    "family": "explainer",
+    "fps": 30,
+    "width": 720,
+    "height": 1280,
+    "durationSec": 16
+  },
+  "accents": [
+    { "match": "hook", "color": "#fdbe42" },
+    { "match": "twist", "color": "#fd7352" },
+    { "match": "blue", "color": "#53affa" },
+    { "match": "down", "color": "#fc9131" },
+    { "match": "number", "color": "#fdbe42" }
+  ],
+  "scenes": [
+    { "id": "main", "component": "GlowDemo", "from": 0, "to": 16 }
+  ],
+  "overlays": [
+    {
+      "type": "title", "from": 0, "to": 3.2,
+      "line1": "This is where the hook goes.",
+      "line2": "So why does it ask a question?",
+      "accent": { "word": "hook", "color": "#fdbe42" },
+      "again": [[14.7, 16]]
+    },
+    { "type": "pill", "from": 4, "to": 7.5, "x": 0.5, "y": 0.2, "text": "Technical term", "tone": "neutral" },
+    { "type": "bigNumber", "from": 7.5, "to": 10.5, "x": 0.5, "y": 0.2, "text": "18 km" },
+    { "type": "counter", "from": 10.5, "to": 14, "x": 0.5, "y": 0.18, "label": "Example counter", "fromValue": 0, "toValue": 12345 }
+  ],
+  "chunks": [
+    { "text": "So how do these two", "start": 3.3, "end": 4.2 },
+    { "text": "answer instantly?", "start": 4.2, "end": 5.2 },
+    { "text": "One blue.", "start": 5.4, "end": 6.2 },
+    { "text": "One down.", "start": 6.3, "end": 7.1 },
+    { "text": "Here's the twist.", "start": 7.6, "end": 8.8 },
+    { "text": "Eighteen kilometres", "start": 9, "end": 10.2 },
+    { "text": "still opposite.", "start": 10.3, "end": 11.5 },
+    { "text": "So next time", "start": 12.2, "end": 13.2 },
+    { "text": "someone says number one,", "start": 13.2, "end": 14.6 },
+    { "text": "remember:", "start": 14.7, "end": 15.6 }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "id": "diorama-demo",
+    "title": "Diorama demo (placeholder narration)",
+    "family": "diorama",
+    "fps": 30,
+    "width": 720,
+    "height": 1280,
+    "durationSec": 14,
+    "plaque": "YOUR CHANNEL"
+  },
+  "accents": [],
+  "scenes": [
+    { "id": "main", "component": "DioramaDemo", "from": 0, "to": 14 }
+  ],
+  "overlays": [],
+  "chunks": [
+    { "text": "This toy gear", "start": 0.2, "end": 1.2 },
+    { "text": "cannot turn", "start": 1.2, "end": 2.1 },
+    { "text": "a bigger gear fast.", "start": 2.1, "end": 3.6 },
+    { "text": "But, the teeth", "start": 4.0, "end": 5.0 },
+    { "text": "must meet exactly.", "start": 5.0, "end": 6.4 },
+    { "text": "So, one tooth", "start": 6.8, "end": 7.8 },
+    { "text": "pushes the next.", "start": 7.8, "end": 9.2 },
+    { "text": "Today,", "start": 10.0, "end": 10.8 },
+    { "text": "this pair still turns", "start": 10.8, "end": 12.2 },
+    { "text": "in your watch.", "start": 12.2, "end": 13.6 }
+  ]
+}

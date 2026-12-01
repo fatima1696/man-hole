@@ -1,0 +1,39 @@
+{
+  "name": "manhole-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Why are manhole covers round? Remotion + Three.js short, rendered with narration on GitHub Actions",
+  "scripts": {
+    "dev": "remotion studio",
+    "render": "remotion render Short out/short.mp4 --codec=h264 --crf=16",
+    "render:hd": "remotion render Short out/short-1080.mp4 --codec=h264 --crf=16 --scale=1.5",
+    "render:glow-demo": "remotion render GlowDemo out/glow-demo.mp4",
+    "render:diorama-demo": "remotion render DioramaDemo out/diorama-demo.mp4",
+    "voice": "node scripts/tts-elevenlabs.mjs script.txt public/voice-raw.mp3",
+    "captions": "node scripts/make-captions.mjs public/voice.mp3 public/captions.json",
+    "selftest": "tsx scripts/selftest.ts",
+    "typecheck": "tsc --noEmit",
+    "render:manhole": "remotion render Manhole out/manhole.mp4 --codec=h264 --crf=16"
+  },
+  "dependencies": {
+    "@react-three/fiber": ">=9.0.0",
+    "@remotion/captions": "4.0.528",
+    "@remotion/cli": "4.0.528",
+    "@remotion/google-fonts": "4.0.528",
+    "@remotion/install-whisper-cpp": "4.0.528",
+    "@remotion/media": "4.0.528",
+    "@remotion/three": "4.0.528",
+    "mediabunny": "*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.528",
+    "three": ">=0.170.0"
+  },
+  "devDependencies": {
+    "@types/node": "*",
+    "@types/react": "^19.0.0",
+    "@types/three": "*",
+    "tsx": "*",
+    "typescript": "^5.5.0"
+  }
+}

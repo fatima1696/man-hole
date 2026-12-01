@@ -1,0 +1,553 @@
+{
+  "meta": {
+    "id": "manhole-covers",
+    "title": "Why are manhole covers round?",
+    "family": "explainer",
+    "fps": 30,
+    "width": 720,
+    "height": 1280,
+    "durationSec": 50,
+    "tailSec": 0.4
+  },
+  "accents": [
+    {
+      "match": "round",
+      "color": "#53affa"
+    },
+    {
+      "match": "square",
+      "color": "#fc9131"
+    },
+    {
+      "match": "fall",
+      "color": "#fd7352"
+    },
+    {
+      "match": "cheats",
+      "color": "#fd7352"
+    },
+    {
+      "match": "twist",
+      "color": "#fdbe42"
+    },
+    {
+      "match": "triangle",
+      "color": "#b9a9ff"
+    },
+    {
+      "match": "thirty",
+      "color": "#fdbe42"
+    },
+    {
+      "match": "fifth",
+      "color": "#fdbe42"
+    },
+    {
+      "match": "ten",
+      "color": "#fdbe42"
+    },
+    {
+      "match": "six",
+      "color": "#fdbe42"
+    },
+    {
+      "match": "hundred",
+      "color": "#fdbe42"
+    },
+    {
+      "match": "width",
+      "color": "#bfe6ff"
+    },
+    {
+      "match": "remember",
+      "color": "#fdbe42"
+    }
+  ],
+  "sentences": [
+    "Manhole covers are round so they can't fall in.",
+    "So why are so many square?",
+    "First, the famous answer is true.",
+    "A round lid is always wider than the hole.",
+    "Turn it.",
+    "Tilt it.",
+    "Stand it up.",
+    "It still can't get through.",
+    "A square lid cheats.",
+    "Its diagonal is longer than its side, so on its edge it can slip through a hole nearly thirty percent narrower.",
+    "Round covers also roll easily, and need about a fifth less metal than a square one of the same width.",
+    "Yet in Britain, typical manhole drawings call for a six hundred millimetre square opening.",
+    "Here's the twist.",
+    "A circle isn't the only shape that can't fall in.",
+    "Any shape whose width never changes is just as safe.",
+    "Like this rounded triangle.",
+    "Same width, but about ten percent less metal than a circle.",
+    "So next time you step on a manhole cover, remember:"
+  ],
+  "sentenceTimes": [
+    0,
+    3.02,
+    5.03,
+    7.05,
+    10.07,
+    10.74,
+    11.41,
+    12.42,
+    14.09,
+    15.44,
+    22.48,
+    29.19,
+    33.89,
+    34.9,
+    38.26,
+    41.61,
+    42.95,
+    46.64,
+    50
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "component": "ManholeHook",
+      "from": 0,
+      "to": 0,
+      "sentences": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "round",
+      "component": "ManholeRound",
+      "from": 0,
+      "to": 0,
+      "sentences": [
+        2,
+        7
+      ],
+      "xf": 0.35
+    },
+    {
+      "id": "square",
+      "component": "ManholeSquare",
+      "from": 0,
+      "to": 0,
+      "sentences": [
+        8,
+        9
+      ],
+      "xf": 0.35
+    },
+    {
+      "id": "real",
+      "component": "ManholeReal",
+      "from": 0,
+      "to": 0,
+      "sentences": [
+        10,
+        11
+      ],
+      "xf": 0.35
+    },
+    {
+      "id": "twist",
+      "component": "ManholeTwist",
+      "from": 0,
+      "to": 0,
+      "sentences": [
+        12,
+        16
+      ],
+      "xf": 0.35
+    },
+    {
+      "id": "close",
+      "component": "ManholeClose",
+      "from": 0,
+      "to": 0,
+      "sentences": [
+        17,
+        17
+      ],
+      "xf": 0.35
+    }
+  ],
+  "overlays": [
+    {
+      "type": "title",
+      "from": 0,
+      "to": 0,
+      "sentence": 0,
+      "sentenceEnd": 1,
+      "againFromSentence": 17,
+      "line1": "Manhole covers are round.",
+      "line2": "So why are so many square?",
+      "accent": {
+        "word": "round",
+        "color": "#53affa"
+      }
+    },
+    {
+      "type": "bigNumber",
+      "from": 0,
+      "to": 0,
+      "sentence": 9,
+      "offset": 3.4,
+      "x": 0.5,
+      "y": 0.19,
+      "text": "29%",
+      "size": 110
+    },
+    {
+      "type": "pill",
+      "from": 0,
+      "to": 0,
+      "sentence": 9,
+      "offset": 3.4,
+      "x": 0.5,
+      "y": 0.27,
+      "text": "Narrower opening",
+      "tone": "gold"
+    },
+    {
+      "type": "pill",
+      "from": 0,
+      "to": 0,
+      "sentence": 11,
+      "offset": 1.2,
+      "x": 0.5,
+      "y": 0.2,
+      "text": "600 × 600 mm opening",
+      "tone": "neutral"
+    },
+    {
+      "type": "pill",
+      "from": 0,
+      "to": 0,
+      "sentence": 14,
+      "offset": 0.4,
+      "x": 0.5,
+      "y": 0.2,
+      "text": "Constant width",
+      "tone": "blue"
+    },
+    {
+      "type": "pill",
+      "from": 0,
+      "to": 0,
+      "sentence": 15,
+      "x": 0.5,
+      "y": 0.2,
+      "text": "Reuleaux triangle",
+      "tone": "neutral"
+    },
+    {
+      "type": "bigNumber",
+      "from": 0,
+      "to": 0,
+      "sentence": 16,
+      "offset": 0.6,
+      "x": 0.5,
+      "y": 0.19,
+      "text": "-10%",
+      "size": 120
+    },
+    {
+      "type": "pill",
+      "from": 0,
+      "to": 0,
+      "sentence": 16,
+      "offset": 0.6,
+      "x": 0.5,
+      "y": 0.27,
+      "text": "Metal vs a circle",
+      "tone": "gold"
+    }
+  ],
+  "chunks": [
+    {
+      "text": "Manhole covers are",
+      "start": 0,
+      "end": 0.95
+    },
+    {
+      "text": "round so they",
+      "start": 0.95,
+      "end": 1.89
+    },
+    {
+      "text": "can't fall in.",
+      "start": 1.89,
+      "end": 2.84
+    },
+    {
+      "text": "So why are",
+      "start": 3.02,
+      "end": 3.96
+    },
+    {
+      "text": "so many square?",
+      "start": 3.96,
+      "end": 4.91
+    },
+    {
+      "text": "First,",
+      "start": 5.03,
+      "end": 5.35
+    },
+    {
+      "text": "the famous answer",
+      "start": 5.35,
+      "end": 6.3
+    },
+    {
+      "text": "is true.",
+      "start": 6.3,
+      "end": 6.93
+    },
+    {
+      "text": "A round lid",
+      "start": 7.05,
+      "end": 8
+    },
+    {
+      "text": "is always wider",
+      "start": 8,
+      "end": 8.94
+    },
+    {
+      "text": "than the hole.",
+      "start": 8.94,
+      "end": 9.89
+    },
+    {
+      "text": "Turn it.",
+      "start": 10.07,
+      "end": 10.7
+    },
+    {
+      "text": "Tilt it.",
+      "start": 10.74,
+      "end": 11.37
+    },
+    {
+      "text": "Stand it up.",
+      "start": 11.41,
+      "end": 12.36
+    },
+    {
+      "text": "It still can't",
+      "start": 12.42,
+      "end": 13.36
+    },
+    {
+      "text": "get through.",
+      "start": 13.36,
+      "end": 13.99
+    },
+    {
+      "text": "A square lid",
+      "start": 14.09,
+      "end": 15.04
+    },
+    {
+      "text": "cheats.",
+      "start": 15.04,
+      "end": 15.36
+    },
+    {
+      "text": "Its diagonal is",
+      "start": 15.44,
+      "end": 16.39
+    },
+    {
+      "text": "longer than its",
+      "start": 16.39,
+      "end": 17.33
+    },
+    {
+      "text": "side,",
+      "start": 17.33,
+      "end": 17.65
+    },
+    {
+      "text": "so on its",
+      "start": 17.65,
+      "end": 18.59
+    },
+    {
+      "text": "edge it can",
+      "start": 18.59,
+      "end": 19.54
+    },
+    {
+      "text": "slip through a",
+      "start": 19.54,
+      "end": 20.48
+    },
+    {
+      "text": "hole nearly thirty",
+      "start": 20.48,
+      "end": 21.43
+    },
+    {
+      "text": "percent narrower.",
+      "start": 21.43,
+      "end": 22.06
+    },
+    {
+      "text": "Round covers also",
+      "start": 22.48,
+      "end": 23.43
+    },
+    {
+      "text": "roll easily,",
+      "start": 23.43,
+      "end": 24.06
+    },
+    {
+      "text": "and need about",
+      "start": 24.06,
+      "end": 25
+    },
+    {
+      "text": "a fifth less",
+      "start": 25,
+      "end": 25.95
+    },
+    {
+      "text": "metal than a",
+      "start": 25.95,
+      "end": 26.9
+    },
+    {
+      "text": "square one of",
+      "start": 26.9,
+      "end": 27.84
+    },
+    {
+      "text": "the same width.",
+      "start": 27.84,
+      "end": 28.79
+    },
+    {
+      "text": "Yet in Britain,",
+      "start": 29.19,
+      "end": 30.14
+    },
+    {
+      "text": "typical manhole drawings",
+      "start": 30.14,
+      "end": 31.08
+    },
+    {
+      "text": "call for a",
+      "start": 31.08,
+      "end": 32.03
+    },
+    {
+      "text": "six hundred millimetre",
+      "start": 32.03,
+      "end": 32.98
+    },
+    {
+      "text": "square opening.",
+      "start": 32.98,
+      "end": 33.61
+    },
+    {
+      "text": "Here's the twist.",
+      "start": 33.89,
+      "end": 34.84
+    },
+    {
+      "text": "A circle isn't",
+      "start": 34.9,
+      "end": 35.85
+    },
+    {
+      "text": "the only shape",
+      "start": 35.85,
+      "end": 36.8
+    },
+    {
+      "text": "that can't fall",
+      "start": 36.8,
+      "end": 37.74
+    },
+    {
+      "text": "in.",
+      "start": 37.74,
+      "end": 38.06
+    },
+    {
+      "text": "Any shape whose",
+      "start": 38.26,
+      "end": 39.2
+    },
+    {
+      "text": "width never changes",
+      "start": 39.2,
+      "end": 40.15
+    },
+    {
+      "text": "is just as",
+      "start": 40.15,
+      "end": 41.09
+    },
+    {
+      "text": "safe.",
+      "start": 41.09,
+      "end": 41.41
+    },
+    {
+      "text": "Like this rounded",
+      "start": 41.61,
+      "end": 42.55
+    },
+    {
+      "text": "triangle.",
+      "start": 42.55,
+      "end": 42.87
+    },
+    {
+      "text": "Same width,",
+      "start": 42.95,
+      "end": 43.58
+    },
+    {
+      "text": "but about ten",
+      "start": 43.58,
+      "end": 44.53
+    },
+    {
+      "text": "percent less metal",
+      "start": 44.53,
+      "end": 45.47
+    },
+    {
+      "text": "than a circle.",
+      "start": 45.47,
+      "end": 46.42
+    },
+    {
+      "text": "So next time",
+      "start": 46.64,
+      "end": 47.59
+    },
+    {
+      "text": "you step on",
+      "start": 47.59,
+      "end": 48.54
+    },
+    {
+      "text": "a manhole cover,",
+      "start": 48.54,
+      "end": 49.48
+    },
+    {
+      "text": "remember:",
+      "start": 49.48,
+      "end": 49.8
+    }
+  ]
+}

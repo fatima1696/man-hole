@@ -1,0 +1,147 @@
+# Save this file in your repository as  .github/workflows/render-with-narration.yml
+# (GitHub web page: Add file -> Create new file -> type the whole path above as the file name -> paste -> Commit).
+#
+# One click does everything: narration -> trim and level -> word-timed captions -> re-time scenes to the voice ->
+# render with the voice mixed in -> check the MP4 really contains sound -> upload it.
+# Run it from the Actions tab: "Make narrated video" -> Run workflow. The MP4 is under "Artifacts" on the run page.
+#
+# Narration source, in this order:
+#   1. public/voice-raw.mp3 if you uploaded one (your own recording or an ElevenLabs/other download)
+#   2. ElevenLabs, if the repository secrets ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID exist
+#   3. edge-tts (free, no key; unofficial Microsoft voices, can occasionally fail)
+name: Make narrated video
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: "Composition id"
+        default: "Manhole"
+      script_json:
+        description: "Script JSON that belongs to that composition"
+        default: "src/data/manhole.json"
+      script_txt:
+        description: "Narration text file (spelled for a voice)"
+        default: "script.txt"
+      voice:
+        description: "edge-tts voice (only used if no upload and no ElevenLabs secrets)"
+        default: "en-GB-RyanNeural"
+      rate:
+        description: "edge-tts speed, e.g. +10% (brisk, about 3.8 words a second)"
+        default: "+10%"
+      frames:
+        description: "Optional test range, e.g. 0-150 (empty = full video)"
+        default: ""
+      scale:
+        description: "1 = 720x1280, 1.5 = 1080x1920"
+        default: "1"
+
+permissions:
+  contents: read
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: System packages (Chrome libraries, ffmpeg, build tools)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg build-essential libnss3 libdbus-1-3 libatk1.0-0 libatk-bridge2.0-0 \
+            libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libpango-1.0-0 libcairo2 libcups2 libgbm1 || true
+          sudo apt-get install -y libasound2t64 || sudo apt-get install -y libasound2 || true
+
+      - name: Install packages
+        run: npm install
+
+      - name: Make the narration
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          VOICE: ${{ inputs.voice }}
+          RATE: ${{ inputs.rate }}
+          SCRIPT_TXT: ${{ inputs.script_txt }}
+        run: |
+          set -e
+          if [ -f public/voice-raw.mp3 ]; then
+            echo "Using the uploaded public/voice-raw.mp3"
+          elif [ -n "$ELEVENLABS_API_KEY" ] && [ -n "$VOICE_ID" ]; then
+            echo "Generating narration with ElevenLabs"
+            node scripts/tts-elevenlabs.mjs "$SCRIPT_TXT" public/voice-raw.mp3
+          else
+            echo "Generating narration with edge-tts ($VOICE, $RATE)"
+            pip install edge-tts
+            edge-tts --voice "$VOICE" --rate="$RATE" --file "$SCRIPT_TXT" --write-media public/voice-raw.mp3
+          fi
+          ls -la public
+
+      - name: Check the narration exists and is long enough
+        run: |
+          test -s public/voice-raw.mp3 || { echo "::error::No narration file was created"; exit 1; }
+          SECS=$(ffprobe -v error -show_entries format=duration -of csv=p=0 public/voice-raw.mp3 | cut -d. -f1)
+          echo "Narration length: ${SECS}s"
+          [ "${SECS:-0}" -ge 20 ] || { echo "::error::Narration is shorter than 20 s, something went wrong"; exit 1; }
+
+      - name: Trim silence and set loudness
+        run: bash scripts/prepare-voice.sh public/voice-raw.mp3 public/voice.mp3 1.0
+
+      - name: Word-timed captions (Whisper)
+        env:
+          WHISPER_MODEL: small.en
+        run: node scripts/make-captions.mjs public/voice.mp3 public/captions.json
+
+      - name: Re-time the video to the real voice and attach the audio
+        env:
+          SCRIPT_JSON: ${{ inputs.script_json }}
+        run: |
+          node scripts/retime.mjs "${SCRIPT_JSON}" public/captions.json
+          node scripts/set-media.mjs "${SCRIPT_JSON}" voice.mp3 captions.json
+          node -e "const j=require('./'+process.env.SCRIPT_JSON); console.log('voiceFile =', j.meta.voiceFile, '| captionsFile =', j.meta.captionsFile, '| length =', j.meta.durationSec)"
+
+      - name: Render
+        env:
+          COMP: ${{ inputs.composition }}
+          FRAMES: ${{ inputs.frames }}
+          SCALE: ${{ inputs.scale }}
+        run: |
+          mkdir -p out
+          ARGS="--codec=h264 --audio-codec=aac --crf=16 --gl=swangle --timeout=180000 --scale=${SCALE}"
+          if [ -n "${FRAMES}" ]; then ARGS="${ARGS} --frames=${FRAMES}"; fi
+          npx remotion render "${COMP}" "out/${COMP}.mp4" ${ARGS}
+
+      - name: Check the MP4 really has narration
+        env:
+          COMP: ${{ inputs.composition }}
+        run: |
+          F="out/${COMP}.mp4"
+          A=$(ffprobe -v error -select_streams a -show_entries stream=codec_name -of csv=p=0 "$F" | head -1)
+          [ -n "$A" ] || { echo "::error::The rendered video has NO audio track"; exit 1; }
+          MEAN=$(ffmpeg -hide_banner -i "$F" -af volumedetect -vn -f null - 2>&1 | grep -o "mean_volume: [-0-9.]*" | grep -o -- "-[0-9.]*" || echo "-99")
+          echo "Audio codec: $A, mean volume: ${MEAN} dB"
+          awk -v m="$MEAN" 'BEGIN { exit (m < -50) ? 1 : 0 }' || { echo "::error::The audio track is silent"; exit 1; }
+          ffprobe -v error -show_entries format=duration -of csv=p=0 "$F"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ inputs.composition }}
+          path: out/*.mp4
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: narration-files
+          path: |
+            public/voice.mp3
+            public/captions.json
+            ${{ inputs.script_json }}
+          retention-days: 14

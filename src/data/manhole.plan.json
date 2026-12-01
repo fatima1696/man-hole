@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "id": "manhole-covers",
+    "title": "Why are manhole covers round?",
+    "family": "explainer",
+    "fps": 30,
+    "width": 720,
+    "height": 1280,
+    "durationSec": 50,
+    "tailSec": 0.4
+  },
+  "accents": [
+    { "match": "round", "color": "#53affa" },
+    { "match": "square", "color": "#fc9131" },
+    { "match": "fall", "color": "#fd7352" },
+    { "match": "cheats", "color": "#fd7352" },
+    { "match": "twist", "color": "#fdbe42" },
+    { "match": "triangle", "color": "#b9a9ff" },
+    { "match": "thirty", "color": "#fdbe42" },
+    { "match": "fifth", "color": "#fdbe42" },
+    { "match": "ten", "color": "#fdbe42" },
+    { "match": "six", "color": "#fdbe42" },
+    { "match": "hundred", "color": "#fdbe42" },
+    { "match": "width", "color": "#bfe6ff" },
+    { "match": "remember", "color": "#fdbe42" }
+  ],
+  "scenes": [
+    { "id": "hook",   "component": "ManholeHook",   "from": 0, "to": 0, "sentences": [0, 1] },
+    { "id": "round",  "component": "ManholeRound",  "from": 0, "to": 0, "sentences": [2, 7],   "xf": 0.35 },
+    { "id": "square", "component": "ManholeSquare", "from": 0, "to": 0, "sentences": [8, 9],   "xf": 0.35 },
+    { "id": "real",   "component": "ManholeReal",   "from": 0, "to": 0, "sentences": [10, 11], "xf": 0.35 },
+    { "id": "twist",  "component": "ManholeTwist",  "from": 0, "to": 0, "sentences": [12, 16], "xf": 0.35 },
+    { "id": "close",  "component": "ManholeClose",  "from": 0, "to": 0, "sentences": [17, 17], "xf": 0.35 }
+  ],
+  "overlays": [
+    { "type": "title", "from": 0, "to": 0, "sentence": 0, "sentenceEnd": 1, "againFromSentence": 17,
+      "line1": "Manhole covers are round.", "line2": "So why are so many square?",
+      "accent": { "word": "round", "color": "#53affa" } },
+    { "type": "bigNumber", "from": 0, "to": 0, "sentence": 9,  "offset": 3.4, "x": 0.5, "y": 0.19, "text": "29%", "size": 110 },
+    { "type": "pill",      "from": 0, "to": 0, "sentence": 9,  "offset": 3.4, "x": 0.5, "y": 0.27, "text": "Narrower opening", "tone": "gold" },
+    { "type": "pill",      "from": 0, "to": 0, "sentence": 11, "offset": 1.2, "x": 0.5, "y": 0.2,  "text": "600 × 600 mm opening", "tone": "neutral" },
+    { "type": "pill",      "from": 0, "to": 0, "sentence": 14, "offset": 0.4, "x": 0.5, "y": 0.2,  "text": "Constant width", "tone": "blue" },
+    { "type": "pill",      "from": 0, "to": 0, "sentence": 15, "x": 0.5, "y": 0.2, "text": "Reuleaux triangle", "tone": "neutral" },
+    { "type": "bigNumber", "from": 0, "to": 0, "sentence": 16, "offset": 0.6, "x": 0.5, "y": 0.19, "text": "-10%", "size": 120 },
+    { "type": "pill",      "from": 0, "to": 0, "sentence": 16, "offset": 0.6, "x": 0.5, "y": 0.27, "text": "Metal vs a circle", "tone": "gold" }
+  ]
+}
